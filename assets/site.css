@@ -1,6 +1,7 @@
-/* ucireci.rs (task 002D): the app's colours (navy, red, paper) and fonts
-   (Montserrat for headings, Onest for text). No external resources.
-   The screenshot carousel comes from the KodProvera site (004G). */
+/* ucireci.rs (task 002D): the app's colours (navy, red, warm paper; the
+   app's ColorScheme, lib/theme/app_colors.dart) and fonts (Montserrat for
+   headings, Onest for text). No external resources. The home page and the
+   screenshot carousel follow the KodProvera site (004G-2). */
 @font-face {
   font-family: Montserrat;
   src: url("fonts/Montserrat-Bold.ttf") format("truetype");
@@ -20,38 +21,54 @@
   font-display: swap;
 }
 :root {
-  --navy: #032c62;
-  --red: #c12024;
-  --paper: #f6f1e7;
-  --card: #ffffff;
+  --navy: #032c62;       /* primary */
+  --on-navy: #ffffff;
+  --red: #c12024;        /* tertiary: brand accent */
+  --paper: #f6f1e7;      /* surface */
+  --card: #ffffff;       /* surfaceContainerLowest */
+  --soft: #fbf8f2;       /* surfaceContainerLow */
   --text: #0e1a2e;
-  --muted: #5d5a55;
-  --line: #e3d9c7;
-  --tint: #dce5f3;
+  --muted: #4c5363;      /* onSurfaceVariant */
+  --line: #e3d9c7;       /* outlineVariant */
+  --tint: #dce5f3;       /* primaryContainer */
+  --shadow: 0 1px 2px rgba(74, 52, 30, .06), 0 14px 34px -20px rgba(74, 52, 30, .38);
+  --shot-shadow: 0 18px 40px -22px rgba(14, 26, 46, .55);
+  color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --navy: #9dbbea;
+    --on-navy: #031a3d;
     --red: #f2705f;
     --paper: #0b1220;
-    --card: #131d30;
+    --card: #131c2e;
+    --soft: #18233a;
     --text: #f1eee8;
-    --muted: #aab3c2;
+    --muted: #b7bfcc;
     --line: #27324a;
     --tint: #1d3a66;
+    --shadow: 0 0 0 1px rgba(255, 255, 255, .05), 0 18px 40px -24px #000;
+    --shot-shadow: 0 18px 40px -20px #000;
   }
 }
 * { box-sizing: border-box; }
+html { overflow-x: clip; }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--text);
   font: 400 17px/1.6 Onest, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
 }
 h1, h2, .brand { font-family: Montserrat, Onest, system-ui, sans-serif; font-weight: 700; }
+h1, h2 { letter-spacing: -.01em; }
 a { color: var(--navy); text-decoration-color: var(--red); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 strong { font-weight: 600; }
 header, main, footer { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+
+/* Header: brand and languages */
 header {
   display: flex; flex-wrap: wrap; gap: 12px;
   align-items: center; justify-content: space-between;
@@ -63,44 +80,88 @@ header {
 }
 .brand img { border-radius: 9px; }
 .brand .u, h1 .u { color: var(--red); }
-.languages { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 15px; }
-.languages span { font-weight: 600; }
+.languages { display: flex; flex-wrap: wrap; gap: 4px; font-size: 15px; }
+.languages a, .languages span { padding: 5px 11px; border-radius: 999px; text-decoration: none; }
+.languages a:hover { background: var(--tint); }
+.languages span { font-weight: 600; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+
+/* Pages with text: one card */
 main {
   background: var(--card); border-radius: 22px;
   padding-top: 8px; padding-bottom: 28px;
-}
-.hero { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding-top: 26px; }
-.hero > div { flex: 1 1 260px; }
-.app-icon { flex: 0 0 auto; border-radius: 24px; }
-.hero h1 { font-size: 34px; margin: 0; color: var(--navy); }
-.tagline { margin: 4px 0 10px; font-size: 18px; color: var(--muted); }
-.status {
-  display: inline-block; padding: 4px 12px; border-radius: 99px;
-  background: var(--tint); color: var(--navy); font-size: 14px; font-weight: 600;
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
 }
 main h2 { font-size: 21px; margin: 30px 0 8px; color: var(--navy); }
-.features { padding-left: 22px; }
-.features li { margin: 6px 0; }
 .note {
-  border-left: 4px solid var(--red); padding: 10px 14px;
-  background: var(--paper); border-radius: 8px;
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 16px; border-radius: 16px;
+  background: var(--tint); color: var(--text);
+  font-size: 15px; line-height: 1.55;
+}
+.note::before {
+  content: ""; flex: 0 0 22px; height: 22px; margin-top: 1px;
+  background: var(--navy);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 2.8v5.4c0 4.4-2.9 8.1-7 9.8-4.1-1.7-7-5.4-7-9.8V5.8L12 3z'/%3E%3Cpath d='M8.8 12l2.2 2.2 4.2-4.4'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 2.8v5.4c0 4.4-2.9 8.1-7 9.8-4.1-1.7-7-5.4-7-9.8V5.8L12 3z'/%3E%3Cpath d='M8.8 12l2.2 2.2 4.2-4.4'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .email { font-size: 22px; font-weight: 600; }
 .document h1 { font-size: 30px; line-height: 1.25; color: var(--navy); }
 .document h2 { font-size: 21px; margin-top: 30px; }
 code { font-size: 15px; background: var(--paper); padding: 1px 5px; border-radius: 4px; }
 .links { text-align: center; font-size: 15px; margin-top: 28px; }
-footer { padding-top: 22px; padding-bottom: 40px; color: var(--muted); font-size: 15px; }
+footer { padding-top: 24px; padding-bottom: 44px; color: var(--muted); font-size: 15px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 8px; }
 footer p { margin: 4px 0; }
 
-/* Screenshot carousel: one row of equal-height slides, scroll-snap does
-   the work; the inline script adds ‹ › and dots. */
+/* ── Home: hero, the screenshot stage, then the text card ── */
+main.home { max-width: 1080px; background: none; box-shadow: none; padding: 0 20px; }
+.home .hero, .home .about { max-width: 740px; margin-left: auto; margin-right: auto; }
+.hero { text-align: center; padding: 26px 0 2px; }
+.app-icon {
+  display: block; margin: 0 auto 18px; border-radius: 26px;
+  box-shadow: 0 16px 34px -16px rgba(3, 44, 98, .55);
+}
+.hero h1 { font-size: clamp(38px, 8vw, 52px); line-height: 1.02; margin: 0; color: var(--navy); }
+.tagline { margin: 10px 0 16px; font-size: 19px; color: var(--muted); }
+.status {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: 999px;
+  background: var(--tint); color: var(--navy); font-size: 14px; font-weight: 600;
+}
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.home .about {
+  background: var(--card); border-radius: 22px; box-shadow: var(--shadow);
+  padding: 14px 28px 24px; margin-top: 14px;
+}
+.about .intro { font-size: 18px; }
+.features {
+  list-style: none; padding: 0; margin: 18px 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;
+}
+.features li {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 14px; border-radius: 16px;
+  background: var(--soft); border: 1px solid var(--line);
+  font-size: 15px; line-height: 1.5;
+}
+.features li::before {
+  content: ""; flex: 0 0 20px; height: 20px; margin-top: 1px;
+  background: var(--navy);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.2l2.8 2.8L16 9.6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.2l2.8 2.8L16 9.6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ── Screenshot carousel (as on the KodProvera site, 004G-2) ──────────
+   One row of equal-height slides on scroll-snap; the active slide is
+   always in the middle, the neighbours smaller and dimmed, the far ones
+   smaller still. The script sets data-pos; without it all slides are
+   equal and the buttons and dots stay hidden. */
 .carousel {
-  --h: min(540px, 66vh);
+  --h: min(560px, 68vh);
   --w: calc(var(--h) * 1179 / 2556);
   --gap: 12px;
-  position: relative; margin: 22px -20px 8px;
+  position: relative; margin: 26px -20px 4px;
   container-type: inline-size;
 }
 .slides {
@@ -108,41 +169,71 @@ footer p { margin: 4px 0; }
   display: flex; gap: var(--gap); align-items: center;
   overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory; scroll-behavior: smooth;
-  padding: 4px calc(50% - var(--w) / 2);
+  padding: 18px calc(50% - var(--w) / 2) 22px;
   scrollbar-width: none;
 }
 .slides::-webkit-scrollbar { display: none; }
-.slides:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; border-radius: 12px; }
+.slides:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; border-radius: 16px; }
 .slide {
   flex: 0 0 auto; height: var(--h); width: var(--w);
   scroll-snap-align: center; display: flex; align-items: center;
 }
 .slide img {
   display: block; height: var(--h); width: auto; max-width: 100%;
-  border-radius: 18px; border: 1px solid var(--line);
+  border-radius: 22px; border: 1px solid var(--line);
+  box-shadow: var(--shot-shadow);
 }
+.carousel.ready .slides { --gap: 0px; }
+.carousel.ready .slide { cursor: pointer; }
+.carousel.ready .slide[data-pos="active"] { cursor: default; }
+.carousel.ready .slide img {
+  transform: scale(.72); filter: brightness(.45) saturate(.7);
+  transition: transform .28s cubic-bezier(.2, 0, 0, 1), filter .28s cubic-bezier(.2, 0, 0, 1);
+}
+.carousel.ready .slide[data-pos="near"] img { transform: scale(.86); filter: brightness(.62) saturate(.8); }
+.carousel.ready .slide[data-pos="active"] img { transform: none; filter: none; }
+.carousel.ready .slide:not([data-pos="active"]):hover img { filter: brightness(.76) saturate(.9); }
+.controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 2px; }
 .carousel .nav {
-  position: absolute; top: calc(4px + var(--h) / 2 - 22px);
-  width: 44px; height: 44px; border-radius: 50%; border: 0;
-  background: var(--navy); color: var(--card); opacity: .85;
-  font: 700 28px/1 Montserrat, system-ui, sans-serif; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; padding: 0 0 4px;
+  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0;
+  background: var(--navy); color: var(--on-navy); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .2s, transform .2s;
 }
+.carousel .nav:hover:not(:disabled) { transform: scale(1.06); }
 .carousel .nav[hidden], .carousel .dots[hidden] { display: none; }
-.carousel .prev { left: 8px; }
-.carousel .next { right: 8px; }
-.carousel .nav:disabled { opacity: .25; cursor: default; }
+.carousel .nav:disabled { opacity: .3; cursor: default; }
 .carousel .nav:focus-visible, .dots button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-.dots { display: flex; justify-content: center; gap: 2px; margin-top: 8px; }
+.dots { display: flex; justify-content: center; }
 .dots button {
-  width: 32px; height: 32px; border: 0; background: none; padding: 0;
+  width: 30px; height: 32px; border: 0; background: none; padding: 0;
   cursor: pointer; display: flex; align-items: center; justify-content: center;
 }
-.dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
-.dots button[aria-current="true"] span { background: var(--red); width: 22px; border-radius: 5px; }
-@container (min-width: 600px) {
-  .slides { padding-left: 20px; padding-right: 20px; }
+.dots span {
+  width: 8px; height: 8px; border-radius: 4px; background: var(--line);
+  transition: width .28s cubic-bezier(.2, 0, 0, 1), background-color .28s;
+}
+.dots button[aria-current="true"] span { background: var(--red); width: 24px; }
+@container (min-width: 720px) {
+  .carousel.ready .slides {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .carousel.ready .slide img { filter: brightness(.38) saturate(.6); }
+  .carousel.ready .slide[data-pos="near"] img { filter: brightness(.5) saturate(.75); }
+  .carousel.ready .slide[data-pos="active"] img { filter: none; }
+  .carousel.ready .slide:not([data-pos="active"]):hover img { filter: brightness(.65) saturate(.85); }
+  .app-icon { box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 16px 34px -16px #000; }
 }
 @media (prefers-reduced-motion: reduce) {
   .slides { scroll-behavior: auto; }
+  .carousel.ready .slide img, .dots span, .carousel .nav { transition: none; }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .home .about { padding: 6px 18px 18px; border-radius: 20px; }
+  .about .intro { font-size: 17px; }
+  .carousel { --gap: 10px; }
 }
