@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uči Reči — Srpski za govornike ruskog, reč po reč</title>
+  <meta name="description" content="Srpski za govornike ruskog, reč po reč">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://ucireci.rs/sr-latn/">
+  <link rel="alternate" hreflang="en" href="https://ucireci.rs/">
+  <link rel="alternate" hreflang="ru" href="https://ucireci.rs/ru/">
+  <link rel="alternate" hreflang="sr-Latn" href="https://ucireci.rs/sr-latn/">
+  <link rel="alternate" hreflang="x-default" href="https://ucireci.rs/">
+  <link rel="icon" href="../assets/icon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Uči Reči">
+  <meta property="og:title" content="Uči Reči — Srpski za govornike ruskog, reč po reč">
+  <meta property="og:description" content="Uči Reči je mobilna aplikacija za učenje srpskog jezika, napravljena pre svega za ljude kojima je ruski maternji jezik — mnogi od njih danas žive u Srbiji. Uz svaku reč idu fotografija, izgovor ženskim i muškim glasom, oba pisma, akcenti i primeri.">
+  <meta property="og:url" content="https://ucireci.rs/sr-latn/">
+  <meta property="og:image" content="https://ucireci.rs/assets/icon-512.png">
+  <meta property="og:locale" content="sr_RS">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../sr-latn/"><img src="../assets/icon-64.png" alt="" width="36" height="36"><span><span class="u">uči</span> reči</span></a>
+    <nav class="languages" aria-label="Language">
+        <a href="../" hreflang="en" lang="en">English</a>
+        <a href="../ru/" hreflang="ru" lang="ru">Русский</a>
+        <span aria-current="true">Srpski</span>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img class="app-icon" src="../assets/icon-512.png" alt="" width="104" height="104">
+      <div>
+        <h1><span class="u">uči</span> reči</h1>
+        <p class="tagline">Srpski za govornike ruskog, reč po reč</p>
+        <span class="status">U razvoju</span>
+      </div>
+    </section>
+    <section class="carousel" aria-roledescription="carousel" aria-label="Snimci ekrana">
+      <ul class="slides" tabindex="0">
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Snimak ekrana 1 od 5"><img src="../assets/shots/1_home.webp" width="249" height="540" decoding="async" alt="Početni ekran: reči za ponavljanje i nove reči, dugme za učenje"></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Snimak ekrana 2 od 5"><img src="../assets/shots/2_card.webp" width="249" height="540" decoding="async" alt="Kartica lekcije: nova reč sa akcentom i primerom"></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Snimak ekrana 3 od 5"><img src="../assets/shots/3_word.webp" width="249" height="540" loading="lazy" decoding="async" alt="Reč u rečniku: prevod, primeri i tabela deklinacije"></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Snimak ekrana 4 od 5"><img src="../assets/shots/4_alphabet.webp" width="249" height="540" loading="lazy" decoding="async" alt="Azbuka: latinica i ćirilica, svako slovo je ozvučeno"></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Snimak ekrana 5 od 5"><img src="../assets/shots/5_progress.webp" width="249" height="540" loading="lazy" decoding="async" alt="Napredak: kalendar učenja, tačnost i nivoi usvojenosti reči"></li>
+      </ul>
+      <button type="button" class="nav prev" aria-label="Prethodni snimak ekrana" hidden>‹</button>
+      <button type="button" class="nav next" aria-label="Sledeći snimak ekrana" hidden>›</button>
+      <div class="dots" hidden><button type="button" aria-label="Snimak ekrana 1 od 5"><span></span></button><button type="button" aria-label="Snimak ekrana 2 od 5"><span></span></button><button type="button" aria-label="Snimak ekrana 3 od 5"><span></span></button><button type="button" aria-label="Snimak ekrana 4 od 5"><span></span></button><button type="button" aria-label="Snimak ekrana 5 od 5"><span></span></button></div>
+      <script>(() => {
+  const root = document.currentScript.closest('.carousel');
+  const track = root.querySelector('.slides');
+  const slides = [...track.children];
+  const prev = root.querySelector('.prev');
+  const next = root.querySelector('.next');
+  const dotBox = root.querySelector('.dots');
+  const dots = [...dotBox.children];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  const centre = (el) => el.offsetLeft + el.offsetWidth / 2;
+  const max = () => track.scrollWidth - track.clientWidth;
+  const go = (i) => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({
+      left: centre(slides[i]) - track.clientWidth / 2,
+      behavior: reduce.matches ? 'auto' : 'smooth',
+    });
+  };
+  const update = () => {
+    const x = track.scrollLeft;
+    const mid = x + track.clientWidth / 2;
+    let best = 0;
+    slides.forEach((s, i) => {
+      if (Math.abs(centre(s) - mid) < Math.abs(centre(slides[best]) - mid)) best = i;
+    });
+    if (x <= 2) best = 0;
+    if (x >= max() - 2) best = slides.length - 1;
+    current = best;
+    dots.forEach((d, i) => d.setAttribute('aria-current', i === best ? 'true' : 'false'));
+    prev.disabled = best === 0;
+    next.disabled = best === slides.length - 1;
+  };
+  let frame = 0;
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(update);
+  }, { passive: true });
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+  });
+  prev.hidden = next.hidden = dotBox.hidden = false;
+  update();
+})();
+</script>
+    </section>
+    <p>Uči Reči je mobilna aplikacija za učenje srpskog jezika, napravljena pre svega za ljude kojima je ruski maternji jezik — mnogi od njih danas žive u Srbiji. Uz svaku reč idu fotografija, izgovor ženskim i muškim glasom, oba pisma, akcenti i primeri.</p>
+    <ul class="features">
+      <li>Reči sa fotografijama, izgovorom i akcentima, latinicom ili ćirilicom</li>
+      <li>Ponavljanje u razmacima: reč se vraća baš pre nego što biste je zaboravili</li>
+      <li>Vežbe: prepoznavanje, diktat, popunjavanje praznina, slaganje reči</li>
+      <li>Gramatički priručnik: azbuka sa glasovima, brojevi, zamenice, predlozi — od jednostavnog ka složenom</li>
+      <li>Napredak: dnevni cilj, niz dana i kalendar učenja</li>
+      <li>Radi bez interneta</li>
+    </ul>
+    <p class="note">Bez reklama i reklamnog praćenja. Učenje radi bez naloga; statistika korišćenja samo uz vašu saglasnost.</p>
+    <h2>Status projekta</h2>
+    <p>Aplikacija je u razvoju i testiraju je prvi korisnici. Rečnik proveravaju izvorni govornici i nastavnici. Posle testiranja aplikacija će biti objavljena na App Store-u i Google Play-u.</p>
+    <h2>Ko je pravi</h2>
+    <p>Uči Reči razvija Aleksei Tkachev PR Beograd, preduzetnik iz Beograda koji se bavi razvojem softvera. Isti programer je napravio i <a href="https://kodprovera.rs">KodProvera</a>, aplikaciju za proveru IPS QR kodova na srpskim uplatnicama. Ostali projekti: <a href="https://alekseitkachev.dev">alekseitkachev.dev</a>.</p>
+    <p class="links"><a href="../sr-latn/privacy/">Politika privatnosti</a> · <a href="../sr-latn/terms/">Uslovi korišćenja</a> · <a href="../sr-latn/support/">Podrška</a></p>
+  </main>
+  <footer>
+    <nav>
+      <a href="../sr-latn/">Početna</a>
+      <a href="../sr-latn/privacy/">Politika privatnosti</a>
+      <a href="../sr-latn/terms/">Uslovi korišćenja</a>
+      <a href="../sr-latn/support/">Podrška</a>
+    </nav>
+    <p>Napravljeno u Beogradu · <a href="mailto:support@ucireci.rs">support@ucireci.rs</a></p>
+    <p>Aleksei Tkachev PR Beograd · MB 68512867 · PIB 115631550</p>
+  </footer>
+</body>
+</html>

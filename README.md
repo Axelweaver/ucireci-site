@@ -1,8 +1,12 @@
 # ucireci.rs
 
-The site of Uči Reči: a mobile app for Russian speakers learning Serbian.
-Static HTML, published by GitHub Pages at https://ucireci.rs.
+The site of Uči Reči: a mobile app for learning Serbian, made first of all
+for Russian speakers. Static HTML in three languages (English at the root,
+`/ru/`, `/sr-latn/` — Serbian Latin), published by GitHub Pages.
 
-The full site (English, Russian, Serbian Latin; privacy policy, terms of
-use, support) will be generated from the app's repository; until then this
-is a placeholder page.
+**Do not edit these files by hand.** They are generated from the app's
+repository (`src/tool/site.dart`); the privacy policy and terms of use are
+the app's own `src/assets/legal` texts.
+
+Fonts: Montserrat and Onest, SIL Open Font License 1.1
+(`assets/fonts/OFL-*.txt`).

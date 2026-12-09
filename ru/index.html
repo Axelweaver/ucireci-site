@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uči Reči — Сербский для русскоязычных, слово за словом</title>
+  <meta name="description" content="Сербский для русскоязычных, слово за словом">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://ucireci.rs/ru/">
+  <link rel="alternate" hreflang="en" href="https://ucireci.rs/">
+  <link rel="alternate" hreflang="ru" href="https://ucireci.rs/ru/">
+  <link rel="alternate" hreflang="sr-Latn" href="https://ucireci.rs/sr-latn/">
+  <link rel="alternate" hreflang="x-default" href="https://ucireci.rs/">
+  <link rel="icon" href="../assets/icon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Uči Reči">
+  <meta property="og:title" content="Uči Reči — Сербский для русскоязычных, слово за словом">
+  <meta property="og:description" content="Uči Reči («Учи слова») — мобильное приложение для изучения сербского языка, в первую очередь для тех, чей родной язык русский: многие из них сейчас живут в Сербии. К каждому слову — фотография, озвучка женским и мужским голосом, оба алфавита, ударения и примеры.">
+  <meta property="og:url" content="https://ucireci.rs/ru/">
+  <meta property="og:image" content="https://ucireci.rs/assets/icon-512.png">
+  <meta property="og:locale" content="ru">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../ru/"><img src="../assets/icon-64.png" alt="" width="36" height="36"><span><span class="u">uči</span> reči</span></a>
+    <nav class="languages" aria-label="Language">
+        <a href="../" hreflang="en" lang="en">English</a>
+        <span aria-current="true">Русский</span>
+        <a href="../sr-latn/" hreflang="sr-Latn" lang="sr-Latn">Srpski</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img class="app-icon" src="../assets/icon-512.png" alt="" width="104" height="104">
+      <div>
+        <h1><span class="u">uči</span> reči</h1>
+        <p class="tagline">Сербский для русскоязычных, слово за словом</p>
+        <span class="status">В разработке</span>
+      </div>
+    </section>
+    <section class="carousel" aria-roledescription="carousel" aria-label="Скриншоты">
+      <ul class="slides" tabindex="0">
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Скриншот 1 из 5"><img src="../assets/shots/1_home.webp" width="249" height="540" decoding="async" alt="Главный экран: слова к повторению и новые слова, кнопка «Учить слова»"></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Скриншот 2 из 5"><img src="../assets/shots/2_card.webp" width="249" height="540" decoding="async" alt="Карточка урока: новое слово с ударением и примером"></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Скриншот 3 из 5"><img src="../assets/shots/3_word.webp" width="249" height="540" loading="lazy" decoding="async" alt="Слово в словаре: перевод, примеры и таблица склонения"></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Скриншот 4 из 5"><img src="../assets/shots/4_alphabet.webp" width="249" height="540" loading="lazy" decoding="async" alt="Азбука: латиница и кириллица, каждая буква озвучена"></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Скриншот 5 из 5"><img src="../assets/shots/5_progress.webp" width="249" height="540" loading="lazy" decoding="async" alt="Прогресс: календарь занятий, точность и уровни освоения слов"></li>
+      </ul>
+      <button type="button" class="nav prev" aria-label="Предыдущий скриншот" hidden>‹</button>
+      <button type="button" class="nav next" aria-label="Следующий скриншот" hidden>›</button>
+      <div class="dots" hidden><button type="button" aria-label="Скриншот 1 из 5"><span></span></button><button type="button" aria-label="Скриншот 2 из 5"><span></span></button><button type="button" aria-label="Скриншот 3 из 5"><span></span></button><button type="button" aria-label="Скриншот 4 из 5"><span></span></button><button type="button" aria-label="Скриншот 5 из 5"><span></span></button></div>
+      <script>(() => {
+  const root = document.currentScript.closest('.carousel');
+  const track = root.querySelector('.slides');
+  const slides = [...track.children];
+  const prev = root.querySelector('.prev');
+  const next = root.querySelector('.next');
+  const dotBox = root.querySelector('.dots');
+  const dots = [...dotBox.children];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  const centre = (el) => el.offsetLeft + el.offsetWidth / 2;
+  const max = () => track.scrollWidth - track.clientWidth;
+  const go = (i) => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({
+      left: centre(slides[i]) - track.clientWidth / 2,
+      behavior: reduce.matches ? 'auto' : 'smooth',
+    });
+  };
+  const update = () => {
+    const x = track.scrollLeft;
+    const mid = x + track.clientWidth / 2;
+    let best = 0;
+    slides.forEach((s, i) => {
+      if (Math.abs(centre(s) - mid) < Math.abs(centre(slides[best]) - mid)) best = i;
+    });
+    if (x <= 2) best = 0;
+    if (x >= max() - 2) best = slides.length - 1;
+    current = best;
+    dots.forEach((d, i) => d.setAttribute('aria-current', i === best ? 'true' : 'false'));
+    prev.disabled = best === 0;
+    next.disabled = best === slides.length - 1;
+  };
+  let frame = 0;
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(update);
+  }, { passive: true });
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+  });
+  prev.hidden = next.hidden = dotBox.hidden = false;
+  update();
+})();
+</script>
+    </section>
+    <p>Uči Reči («Учи слова») — мобильное приложение для изучения сербского языка, в первую очередь для тех, чей родной язык русский: многие из них сейчас живут в Сербии. К каждому слову — фотография, озвучка женским и мужским голосом, оба алфавита, ударения и примеры.</p>
+    <ul class="features">
+      <li>Слова с фотографиями, озвучкой и ударениями, латиницей или кириллицей</li>
+      <li>Интервальное повторение: слово возвращается как раз перед тем, как вы бы его забыли</li>
+      <li>Упражнения: узнавание, диктант, пропуски, сборка слова</li>
+      <li>Справочник по грамматике: азбука со звуками, числительные, местоимения, предлоги — от простого к сложному</li>
+      <li>Прогресс: цель на день, серия дней и календарь занятий</li>
+      <li>Работает без интернета</li>
+    </ul>
+    <p class="note">Без рекламы и рекламного отслеживания. Учиться можно без аккаунта; статистика использования — только с вашего согласия.</p>
+    <h2>Статус проекта</h2>
+    <p>Приложение в разработке, его тестируют первые пользователи. Словарь проверяют носители языка и преподаватели. После тестирования приложение появится в App Store и Google Play.</p>
+    <h2>Кто делает</h2>
+    <p>Uči Reči разрабатывает Aleksei Tkachev PR Beograd — предприниматель из Белграда, который занимается разработкой программного обеспечения. Он же сделал <a href="https://kodprovera.rs">KodProvera</a> — приложение для проверки IPS QR-кодов на сербских квитанциях. Другие проекты: <a href="https://alekseitkachev.dev">alekseitkachev.dev</a>.</p>
+    <p class="links"><a href="../ru/privacy/">Политика конфиденциальности</a> · <a href="../ru/terms/">Пользовательское соглашение</a> · <a href="../ru/support/">Поддержка</a></p>
+  </main>
+  <footer>
+    <nav>
+      <a href="../ru/">Главная</a>
+      <a href="../ru/privacy/">Политика конфиденциальности</a>
+      <a href="../ru/terms/">Пользовательское соглашение</a>
+      <a href="../ru/support/">Поддержка</a>
+    </nav>
+    <p>Сделано в Белграде · <a href="mailto:support@ucireci.rs">support@ucireci.rs</a></p>
+    <p>Aleksei Tkachev PR Beograd · MB 68512867 · PIB 115631550</p>
+  </footer>
+</body>
+</html>

@@ -1,58 +1,132 @@
 <!doctype html>
-<html lang="sr-Latn">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uči Reči — aplikacija za učenje srpskog jezika</title>
-<meta name="description" content="Uči Reči: mobilna aplikacija za učenje srpskog jezika za govornike ruskog. Mobile app for Russian speakers learning Serbian.">
-<style>
-  :root { --primary:#032C62; --accent:#C12024; --bg:#F6F1E7; --card:#fff; --text:#1c1b1a; --muted:#5d5a55; }
-  @media (prefers-color-scheme: dark) {
-    :root { --primary:#9DBBEA; --accent:#F2705F; --bg:#14171c; --card:#1d2229; --text:#ece8e1; --muted:#aaa49b; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text);
-         font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:48px 20px 32px; }
-  h1 { margin:0; font-size:40px; letter-spacing:-0.5px; color:var(--primary); }
-  h1 span { color:var(--accent); }
-  .tag { margin:6px 0 32px; color:var(--muted); }
-  section { background:var(--card); border-radius:20px; padding:20px 22px; margin-bottom:14px; }
-  h2 { margin:0 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
-  p { margin:0 0 6px; }
-  .status { display:inline-block; margin-top:6px; padding:3px 10px; border-radius:99px;
-            background:var(--primary); color:var(--bg); font-size:13px; font-weight:600; }
-  footer { margin-top:28px; color:var(--muted); font-size:14px; }
-  a { color:var(--primary); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uči Reči — Serbian for Russian speakers, word by word</title>
+  <meta name="description" content="Serbian for Russian speakers, word by word">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://ucireci.rs/">
+  <link rel="alternate" hreflang="en" href="https://ucireci.rs/">
+  <link rel="alternate" hreflang="ru" href="https://ucireci.rs/ru/">
+  <link rel="alternate" hreflang="sr-Latn" href="https://ucireci.rs/sr-latn/">
+  <link rel="alternate" hreflang="x-default" href="https://ucireci.rs/">
+  <link rel="icon" href="assets/icon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Uči Reči">
+  <meta property="og:title" content="Uči Reči — Serbian for Russian speakers, word by word">
+  <meta property="og:description" content="Uči Reči («Learn words») is a mobile app for learning Serbian, made first of all for people whose first language is Russian — many of them now live in Serbia. Every word comes with a photo, a voice-over in a female and a male voice, both scripts, stress marks and examples.">
+  <meta property="og:url" content="https://ucireci.rs/">
+  <meta property="og:image" content="https://ucireci.rs/assets/icon-512.png">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary">
 </head>
 <body>
-<main>
-  <h1>Uči <span>Reči</span></h1>
-  <p class="tag">Učite srpski — reč po reč · Learn Serbian, word by word · Учите сербский, слово за словом</p>
-
-  <section lang="sr-Latn">
-    <h2>Srpski</h2>
-    <p>Uči Reči je mobilna aplikacija za učenje srpskog jezika, namenjena pre svega govornicima ruskog jezika. Reči sa fotografijama i izgovorom, ćirilica i latinica, akcenti, gramatički priručnik i ponavljanje u pravom trenutku. Aplikacija radi bez interneta.</p>
-    <span class="status">U razvoju</span>
-  </section>
-
-  <section lang="en">
-    <h2>English</h2>
-    <p>Uči Reči is a mobile app for learning Serbian, made first of all for Russian speakers. Words with photos and voice-over, Cyrillic and Latin script, stress marks, a grammar reference and spaced repetition. The app works offline.</p>
-    <span class="status">In development</span>
-  </section>
-
-  <section lang="ru">
-    <h2>Русский</h2>
-    <p>Uči Reči — мобильное приложение для изучения сербского языка для русскоязычных. Слова с фотографиями и озвучкой, кириллица и латиница, ударения, справочник по грамматике и повторение в нужный момент. Приложение работает без интернета.</p>
-    <span class="status">В разработке</span>
-  </section>
-
+  <header>
+    <a class="brand" href=""><img src="assets/icon-64.png" alt="" width="36" height="36"><span><span class="u">uči</span> reči</span></a>
+    <nav class="languages" aria-label="Language">
+        <span aria-current="true">English</span>
+        <a href="ru/" hreflang="ru" lang="ru">Русский</a>
+        <a href="sr-latn/" hreflang="sr-Latn" lang="sr-Latn">Srpski</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img class="app-icon" src="assets/icon-512.png" alt="" width="104" height="104">
+      <div>
+        <h1><span class="u">uči</span> reči</h1>
+        <p class="tagline">Serbian for Russian speakers, word by word</p>
+        <span class="status">In development</span>
+      </div>
+    </section>
+    <section class="carousel" aria-roledescription="carousel" aria-label="Screenshots">
+      <ul class="slides" tabindex="0">
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Screenshot 1 of 5"><img src="assets/shots/1_home.webp" width="249" height="540" decoding="async" alt="Home screen: words to review and new words, the «Learn words» button"></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Screenshot 2 of 5"><img src="assets/shots/2_card.webp" width="249" height="540" decoding="async" alt="Lesson card: a new word with its stress mark and an example"></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Screenshot 3 of 5"><img src="assets/shots/3_word.webp" width="249" height="540" loading="lazy" decoding="async" alt="Dictionary word: translation, examples and the declension table"></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Screenshot 4 of 5"><img src="assets/shots/4_alphabet.webp" width="249" height="540" loading="lazy" decoding="async" alt="Alphabet: Latin and Cyrillic letters, each letter is voiced"></li>
+        <li class="slide" role="group" aria-roledescription="slide" aria-label="Screenshot 5 of 5"><img src="assets/shots/5_progress.webp" width="249" height="540" loading="lazy" decoding="async" alt="Progress: learning calendar, accuracy and levels of the words"></li>
+      </ul>
+      <button type="button" class="nav prev" aria-label="Previous screenshot" hidden>‹</button>
+      <button type="button" class="nav next" aria-label="Next screenshot" hidden>›</button>
+      <div class="dots" hidden><button type="button" aria-label="Screenshot 1 of 5"><span></span></button><button type="button" aria-label="Screenshot 2 of 5"><span></span></button><button type="button" aria-label="Screenshot 3 of 5"><span></span></button><button type="button" aria-label="Screenshot 4 of 5"><span></span></button><button type="button" aria-label="Screenshot 5 of 5"><span></span></button></div>
+      <script>(() => {
+  const root = document.currentScript.closest('.carousel');
+  const track = root.querySelector('.slides');
+  const slides = [...track.children];
+  const prev = root.querySelector('.prev');
+  const next = root.querySelector('.next');
+  const dotBox = root.querySelector('.dots');
+  const dots = [...dotBox.children];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  const centre = (el) => el.offsetLeft + el.offsetWidth / 2;
+  const max = () => track.scrollWidth - track.clientWidth;
+  const go = (i) => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({
+      left: centre(slides[i]) - track.clientWidth / 2,
+      behavior: reduce.matches ? 'auto' : 'smooth',
+    });
+  };
+  const update = () => {
+    const x = track.scrollLeft;
+    const mid = x + track.clientWidth / 2;
+    let best = 0;
+    slides.forEach((s, i) => {
+      if (Math.abs(centre(s) - mid) < Math.abs(centre(slides[best]) - mid)) best = i;
+    });
+    if (x <= 2) best = 0;
+    if (x >= max() - 2) best = slides.length - 1;
+    current = best;
+    dots.forEach((d, i) => d.setAttribute('aria-current', i === best ? 'true' : 'false'));
+    prev.disabled = best === 0;
+    next.disabled = best === slides.length - 1;
+  };
+  let frame = 0;
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(update);
+  }, { passive: true });
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+  });
+  prev.hidden = next.hidden = dotBox.hidden = false;
+  update();
+})();
+</script>
+    </section>
+    <p>Uči Reči («Learn words») is a mobile app for learning Serbian, made first of all for people whose first language is Russian — many of them now live in Serbia. Every word comes with a photo, a voice-over in a female and a male voice, both scripts, stress marks and examples.</p>
+    <ul class="features">
+      <li>Words with photos, voice-over and stress marks, in Latin or Cyrillic</li>
+      <li>Spaced repetition: a word comes back just before you would forget it</li>
+      <li>Exercises: recognition, dictation, filling gaps, building a word</li>
+      <li>Grammar reference: the alphabet with sounds, numerals, pronouns, prepositions — growing from simple to complex</li>
+      <li>Progress: a daily goal, a streak and a learning calendar</li>
+      <li>Works offline</li>
+    </ul>
+    <p class="note">No ads and no advertising tracking. Learning works without an account; usage statistics only with your consent.</p>
+    <h2>Project status</h2>
+    <p>The app is in development and is being tested by its first users. Native speakers and teachers are reviewing the dictionary. After testing, the app will be published on the App Store and Google Play.</p>
+    <h2>Who makes it</h2>
+    <p>Uči Reči is developed by Aleksei Tkachev PR Beograd, a software development business from Belgrade. The same developer made <a href="https://kodprovera.rs">KodProvera</a>, an app that checks IPS QR codes on Serbian bills. More projects: <a href="https://alekseitkachev.dev">alekseitkachev.dev</a>.</p>
+    <p class="links"><a href="privacy/">Privacy Policy</a> · <a href="terms/">Terms of Use</a> · <a href="support/">Support</a></p>
+  </main>
   <footer>
-    <p>Aleksei Tkachev PR Beograd · <a href="mailto:contact@alekseitkachev.dev">contact@alekseitkachev.dev</a></p>
-    <p>Pun sajt uskoro · Full site coming soon · Полный сайт скоро</p>
+    <nav>
+      <a href="">Home</a>
+      <a href="privacy/">Privacy Policy</a>
+      <a href="terms/">Terms of Use</a>
+      <a href="support/">Support</a>
+    </nav>
+    <p>Made in Belgrade · <a href="mailto:support@ucireci.rs">support@ucireci.rs</a></p>
+    <p>Aleksei Tkachev PR Beograd · MB 68512867 · PIB 115631550</p>
   </footer>
-</main>
 </body>
 </html>
